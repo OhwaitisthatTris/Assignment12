@@ -28,8 +28,8 @@ class PriorityQueue:
     # NOTE: Our heap starts at 0, not 1
     def peek(self):
         if len(self.heap) == 0:
-        raise IndexError("peek from empty prioty queue")
-                return self.heap[0]
+            raise IndexError("peek from empty prioty queue")
+         return self.heap[0]
        
 
     # Put a new element into the priority queue
