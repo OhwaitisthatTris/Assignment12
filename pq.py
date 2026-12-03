@@ -29,7 +29,7 @@ class PriorityQueue:
     def peek(self):
         if len(self.heap) == 0:
             raise IndexError("peek from empty prioty queue")
-        return self.head[0]
+                return self.heap[0]
        
 
     # Put a new element into the priority queue
@@ -40,7 +40,7 @@ class PriorityQueue:
     # NOTE: function parent() is defined at the top of this file
     # NOTE: our last element is at len(self.heap) - 1 after being appended to the list
     def push(self, key):
-         self.heap.append(key)
+        self.heap.append(key))
         i = len(self.heap) - 1
         while i > 0 and self.heap[parent(i)] < self.heap[i]:
             p = parent(i)
@@ -55,7 +55,7 @@ class PriorityQueue:
     # NOTE: Do not worry about contracting the size of the backing vector
     # after a pop.
     def pop(self):
-         if len(self.heap) == 0:
+        if len(self.heap) == 0:
             raise IndexError("pop from empty priority queue")
         biggest = self.heap[0]
         last = self.heap.pop()
@@ -69,7 +69,7 @@ class PriorityQueue:
     # TIP: See pseudocode in Introduction to Algorithm Chapter 6 page 154
     # NOTE: functions left() and right() are defined at the top of this file
     def _max_heapify(self, i):
-         n = len(self.heap)
+        n = len(self.heap)
         while True:
             l = left(i)
             r = right(i)
