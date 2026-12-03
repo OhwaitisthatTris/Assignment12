@@ -28,7 +28,7 @@ class PriorityQueue:
     # NOTE: Our heap starts at 0, not 1
     def peek(self):
         if len(self.heap) == 0:
-            raise IndexError("peek from empty prioty queue")
+        raise IndexError("peek from empty prioty queue")
                 return self.heap[0]
        
 
@@ -40,7 +40,7 @@ class PriorityQueue:
     # NOTE: function parent() is defined at the top of this file
     # NOTE: our last element is at len(self.heap) - 1 after being appended to the list
     def push(self, key):
-        self.heap.append(key))
+        self.heap.append(key)
         i = len(self.heap) - 1
         while i > 0 and self.heap[parent(i)] < self.heap[i]:
             p = parent(i)
