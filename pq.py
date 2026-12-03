@@ -1,6 +1,6 @@
 # pq.py
 # An implementation of binary max-heap based priority queue
-# Modified by:
+# Modified by: Tristan Crawford
 # Please try to write this yourself without using an LLM.
 
 def parent(i):
@@ -27,7 +27,9 @@ class PriorityQueue:
     # TIP: See pseudocode for HEAP-MAXIMUM in Introduction to Algorithm Chapter 6 page 163
     # NOTE: Our heap starts at 0, not 1
     def peek(self):
-        #  YOUR CODE HERE
+        if len(self.heap) == 0:
+            raise IndexError("peek from empty prioty queue")
+        return self.head[0]
         pass
 
     # Put a new element into the priority queue
@@ -38,8 +40,13 @@ class PriorityQueue:
     # NOTE: function parent() is defined at the top of this file
     # NOTE: our last element is at len(self.heap) - 1 after being appended to the list
     def push(self, key):
-        #  YOUR CODE HERE
-        pass
+         self.heap.append(key)
+        i = len(self.heap) - 1
+        while i > 0 and self.heap[parent(i)] < self.heap[i]:
+            p = parent(i)
+            self.heap[p], self.heap[i] = self.heap[i], self.heap[p]
+            i = p
+        
     
     # Remove the next element (max element) in the heap and return it
     # TIP: See pseudocode in Introduction to Algorithm Chapter 6 page 163
@@ -48,12 +55,30 @@ class PriorityQueue:
     # NOTE: Do not worry about contracting the size of the backing vector
     # after a pop.
     def pop(self):
-        #  YOUR CODE HERE
-        pass
+         if len(self.heap) == 0:
+            raise IndexError("pop from empty priority queue")
+        biggest = self.heap[0]
+        last = self.heap.pop()
+        if len(self.heap) > 0:
+            self.heap[0] = last
+            self._max_heapify(0)
+        return biggest
+      
     
     # Push down the element at *i* to maintain the max-heap property
     # TIP: See pseudocode in Introduction to Algorithm Chapter 6 page 154
     # NOTE: functions left() and right() are defined at the top of this file
     def _max_heapify(self, i):
-        #  YOUR CODE HERE
-        pass
+         n = len(self.heap)
+        while True:
+            l = left(i)
+            r = right(i)
+            largest = i
+            if l < n and self.heap[l] > self.heap[largest]:
+                largest = l
+            if r < n and self.heap[r] > self.heap[largest]:
+                largest = r
+            if largest == i:
+                break
+            self.heap[i], self.heap[largest] = self.heap[largest], self.heap[i]
+            i = largest
