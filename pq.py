@@ -30,7 +30,7 @@ class PriorityQueue:
         if len(self.heap) == 0:
             raise IndexError("peek from empty prioty queue")
         return self.head[0]
-        pass
+       
 
     # Put a new element into the priority queue
     # TIP: A combination of HEAP-INCREASE-KEY() and MAX-HEAP-INSERT()
